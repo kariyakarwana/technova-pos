@@ -380,7 +380,11 @@ export function PlatformAdminClientView({
     try {
       await apiClient(`/platform-admin/invoices/${paymentForm.invoiceId}/record-payment`, {
         method: "POST",
-        body: JSON.stringify(paymentForm),
+        body: JSON.stringify({
+          paymentMethod: paymentForm.paymentMethod,
+          paymentRef: paymentForm.paymentRef,
+          notes: paymentForm.notes,
+        }),
       });
       toast.success("Payment successfully recorded! Invoice marked as PAID.", {
         duration: 5000,
@@ -1770,7 +1774,6 @@ export function PlatformAdminClientView({
                   <option value="BANK_TRANSFER">Bank Wire / Direct Deposit</option>
                   <option value="CASH">Direct Cash</option>
                   <option value="CHEQUE">Cheque</option>
-                  <option value="ONLINE">Online Portal</option>
                 </select>
               </div>
               <div>

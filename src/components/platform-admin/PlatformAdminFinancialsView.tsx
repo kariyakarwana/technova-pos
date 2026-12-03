@@ -535,6 +535,14 @@ export function PlatformAdminFinancialsView({
                             <Landmark className="w-3.5 h-3.5 text-slate-400" />
                           )}
                           <span>{formatPaymentMethod(inv.paymentMethod, inv.status)}</span>
+                          {isPaid && inv.paymentRef && (
+                            <span
+                              className="max-w-48 truncate text-[10px] font-mono text-slate-500"
+                              title={`Payment reference: ${inv.paymentRef}`}
+                            >
+                              Ref: {inv.paymentRef}
+                            </span>
+                          )}
                         </div>
                       </td>
 
